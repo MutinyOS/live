@@ -1,0 +1,16 @@
+#!/bin/sh
+# boot the installed disk, no initrd. this is the persistence proof
+here=$(cd "$(dirname "$0")" && pwd)
+disk="$here/out/disk.img"
+
+# kvm when we can have it, tcg when we cannot
+kvm=
+[ -r /dev/kvm ] && kvm="-enable-kvm"
+
+exec qemu-system-x86_64 \
+	-kernel "$here/../core/out/vmlinuz" \
+	-append "root=/dev/vda rw console=ttyS0 quiet" \
+	-drive file="$disk",format=raw,if=virtio \
+	-m 512M \
+	$kvm \
+	-nographic
