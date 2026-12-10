@@ -1,0 +1,30 @@
+#!/bin/sh
+# out/mutiny.iso, a real burnable iso. needs syslinux on the host, which is
+# not installed, so this is written but never run yet
+set -e
+
+here=$(cd "$(dirname "$0")" && pwd)
+top=$(cd "$here/.." && pwd)
+stage="$here/out/iso"
+
+rm -rf "$stage"
+mkdir -p "$stage/isolinux"
+cp "$top/core/out/vmlinuz" "$stage/vmlinuz"
+cp "$here/out/initramfs.cpio.gz" "$stage/initramfs.cpio.gz"
+
+# the boot sector and its config come from the syslinux package
+cp /usr/lib/syslinux/bios/isolinux.bin "$stage/isolinux/isolinux.bin"
+cat > "$stage/isolinux/isolinux.cfg" <<'EOF'
+DEFAULT mutiny
+LABEL mutiny
+  KERNEL /vmlinuz
+  INITRD /initramfs.cpio.gz
+  APPEND console=ttyS0 quiet
+EOF
+
+xorriso -as mkisofs -o "$here/out/mutiny.iso" \
+	-b isolinux/isolinux.bin -c isolinux/boot.cat \
+	-no-emul-boot -boot-load-size 4 -boot-info-table \
+	"$stage"
+
+echo "wrote $here/out/mutiny.iso"
