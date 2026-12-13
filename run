@@ -2,7 +2,6 @@
 # boot the live image
 here=$(cd "$(dirname "$0")" && pwd)
 
-# kvm when we can have it, tcg when we cannot
 kvm=
 [ -r /dev/kvm ] && kvm="-enable-kvm"
 

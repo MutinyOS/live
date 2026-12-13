@@ -6,7 +6,6 @@ disk="$here/out/disk.img"
 mkdir -p "$here/out"
 [ -f "$disk" ] || qemu-img create -f raw "$disk" 256M
 
-# kvm when we can have it, tcg when we cannot
 kvm=
 [ -r /dev/kvm ] && kvm="-enable-kvm"
 

@@ -3,7 +3,6 @@
 here=$(cd "$(dirname "$0")" && pwd)
 disk="$here/out/disk.img"
 
-# kvm when we can have it, tcg when we cannot
 kvm=
 [ -r /dev/kvm ] && kvm="-enable-kvm"
 
