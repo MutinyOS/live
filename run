@@ -9,6 +9,7 @@ exec qemu-system-x86_64 \
 	-kernel "$here/../core/out/vmlinuz" \
 	-initrd "$here/out/initramfs.cpio.gz" \
 	-append "console=ttyS0 quiet" \
+	-netdev user,id=n0 -device virtio-net-pci,netdev=n0 \
 	-m 512M \
 	$kvm \
 	-nographic
