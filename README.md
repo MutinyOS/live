@@ -97,17 +97,43 @@ The whole initramfs is 773922 bytes.
 
 ```
 Run /init as init process
+
+                              ██▄▄
+                              ██████▄▄
+                              ██▀▀▀▀
+                              ██
+          ████████████████████████████         .--.
+          ████████████████████████████        |o_o |
+          ██████    ████████    ██████        |:_/ |
+          ██████    ████████    ██████       //   \ @
+          ██████    ████████    ██████      (|     | )
+          ██████    ████████    ██████     /'\_   _/`\
+============================================\___)=(___/====
+~                                                         ~
+~                   Welcome to MutinyOS                   ~
+~                                                         ~
+============================================================
+
+  TTY: console
+  Time: Sun Dec 20 06:07:51 UTC 2026
+  Kernel version: 7.3.9
+
 mutinyos 0.1
 #
 ```
 
-The banner is `/etc/issue`, printed by `/etc/rc.init`. The prompt is `# `,
-which `/root/.profile` sets with `PS1`. Zero panics and zero `not found` on
-the boot above, and this is what `ls /` gave:
+The banner is `/etc/mutiny-banner`, called by `/etc/issue`, which `/etc/rc.init`
+runs at boot. The colours are dropped when `NO_COLOR` is set. The prompt is
+`# `, which `/root/.profile` sets with `PS1`. Zero panics and zero `not found`
+on the boot above, and this is what `ls /` gave:
 
 ```
 bin   dev   etc   init  proc  root  run   sbin  sys   tmp   usr   var
 ```
+
+The `TTY: console` line comes from `rc.init` reading `/dev/console`, because
+stdin is not a terminal at that point in the boot. The kernel version is
+MutinyOS's own kernel, not the host's.
 
 ## three things in `./make` that are easy to get wrong
 
